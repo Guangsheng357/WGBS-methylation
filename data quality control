@@ -1,0 +1,6 @@
+###data quality using trim galore
+for i in `cat sample_id`
+do
+trim_galore --quality 20 --phred33  --stringency 3 --fastqc --gzip --length 36 --max_n 15 --paired --trim1 --clip_R1 12 --clip_R2 12 ${i}_1.fastq.gz ${i}_2.fastq.gz
+done
+
