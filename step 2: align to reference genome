@@ -1,0 +1,33 @@
+###prepare the genome index using bismark
+# make sure bowtie2 already installed in the path
+#create the folder to store the reference genome fasta
+mkdir -p bismark_genome  
+cp ARS-UCD2.0.fa bismark_genome/
+
+#build genome index with bismark
+bismark_genome_preparation --bowtie2 bismark_genome/
+
+
+
+
+#align the reads to the reference genome
+genome_folder=/home2/gl357/DNA_methylation/bismark_genome ###provide the path of genome index
+for i in `cat sample_id`
+do
+bismark \
+${genome_folder} \
+--multicore 20 \
+--non_directional \
+--score_min L,0,-0.6 \
+-I 0 -X 1000 \
+--un \
+--bowtie2 \
+-o bismark_align \
+-1 ${i}_1_val_1.fq.gz \
+-2 ${i}_2_val_2.fq.gz
+done
+
+
+
+
+
