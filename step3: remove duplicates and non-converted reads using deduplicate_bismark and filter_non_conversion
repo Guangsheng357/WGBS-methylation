@@ -1,0 +1,16 @@
+### remove duplicate
+for i in $(ls *_1_val_1_bismark_bt2_pe.bam)
+do
+deduplicate_bismark -p --bam --samtools_path /programs/samtools-1.20/bin/samtools ${i}
+done
+
+
+### remove non-converted reads
+for i in $(ls *deduplicated.bam)
+do
+filter_non_conversion \
+-p \
+--threshold 3 \
+--samtools_path /programs/samtools-1.20/bin/samtools ${i}
+done
+
