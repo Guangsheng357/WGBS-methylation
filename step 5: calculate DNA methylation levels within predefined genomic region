@@ -1,5 +1,8 @@
 ### prepare your target genome region as a bed file
 ### using Bismark CpG reports and the methylKit R package to calculate region methylation rate
+### the following code can be saved as a bash script for running the command
+
+
 #!/bin/bash
 
 BED="background_new.bed" ### your target genomic region
