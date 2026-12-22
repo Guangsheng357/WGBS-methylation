@@ -1,0 +1,15 @@
+for i in $(ls *nonCG_filtered.bam)
+do
+ulimit -n 4096
+bismark_methylation_extractor \
+--paired-end --no_overlap \
+--comprehensive \
+--merge_non_CpG \
+--no_header \
+--report \
+--samtools_path /programs/samtools-1.20/bin/samtools \
+--parallel 18 \
+--bedGraph  --remove_spaces --cutoff 1 \
+--cytosine_report --genome_folder /home2/gl357/DNA_methylation/genome_index/ \
+${i}
+done
