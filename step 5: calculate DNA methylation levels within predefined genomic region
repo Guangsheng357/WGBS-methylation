@@ -1,0 +1,26 @@
+### prepare your target genome region as a bed file
+### using Bismark CpG reports and the methylKit R package to calculate region methylation rate
+#!/bin/bash
+
+BED="background_new.bed" ### your target genomic region
+OUTDIR="result"
+
+mkdir -p "$OUTDIR"
+
+for cpg in cpg_results/*.CpG_report.txt; do
+
+    sample=$(basename "$cpg" .CpG_report.txt)
+
+    outfile="${OUTDIR}/${sample}_background_TSS.tsv"
+
+    echo "Processing $sample"
+
+    Rscript -e "
+        source('get_tss_methylation.R');
+        get_tss_methylation(
+            infiles=c('$cpg', '$BED'),
+            outfile='$outfile'
+        )
+    "
+
+done
